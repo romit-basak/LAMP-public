@@ -461,6 +461,7 @@ any change to the registry, `aperture_registry.py` or `build_aperture_walls.py`.
 | Flag | Default | Meaning |
 |---|---|---|
 | `--frozen` | `viewshed_runs/frozen_baseline_20260811` | Baseline holding the `.sha256` manifests |
+| `--mesh-root` | Datastore's `200_Projects/250_Apertures` | Directory holding the mesh variant folders |
 | `--only` | all | Restrict to named artefact groups, e.g. `meshes` |
 
 ```bash

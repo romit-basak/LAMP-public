@@ -108,7 +108,10 @@ def main():
                  f"none found in {args.frozen}"):
         sys.exit(1)
 
-    print(f"baseline: {args.frozen.relative_to(PROJECT_ROOT)}")
+    frozen = args.frozen.resolve()
+    if frozen.is_relative_to(PROJECT_ROOT):
+        frozen = frozen.relative_to(PROJECT_ROOT)
+    print(f"baseline: {frozen}")
     for m in manifests:
         compare_dir(args.mesh_root / m.stem, m)
 
