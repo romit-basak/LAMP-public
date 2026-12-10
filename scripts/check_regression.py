@@ -57,6 +57,9 @@ def read_manifest(path):
 def compare_dir(mesh_dir, manifest_path):
     """One mesh variant against its frozen manifest."""
     want = read_manifest(manifest_path)
+    if not check(want, f"{mesh_dir.name}: manifest contains meshes",
+                 str(manifest_path)):
+        return
     if not check(mesh_dir.is_dir(), f"{mesh_dir.name}: directory exists",
                  str(mesh_dir)):
         return
